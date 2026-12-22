@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+}
+
+.hud-stroke {
+  color: #ffffff;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px #1c1310;
+  text-shadow: 0 3px 0 rgba(28, 19, 16, 0.45);
+}
+
+.hud-stroke-sm {
+  color: #ffffff;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px #1c1310;
+  text-shadow: 0 2px 0 rgba(28, 19, 16, 0.4);
+}
+
+.hud-stroke-title {
+  color: #fff6c2;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 10px #2b1810;
+  text-shadow: 0 8px 0 #1f110b, 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+.metal-pedal {
+  background: linear-gradient(180deg, #f3f5f7 0%, #cfd4d9 22%, #aeb5bc 58%, #8f969e 88%, #6c7279 100%);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.35),
+    0 6px 0 #26292e,
+    0 12px 22px rgba(0, 0, 0, 0.42);
+  border: 2.5px solid #26292e;
+  transition: transform 65ms ease-out, box-shadow 65ms ease-out, filter 65ms ease-out;
+}
+
+.metal-pedal-active {
+  transform: translateY(5px) scale(0.975);
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.35),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.4),
+    0 2px 0 #26292e,
+    0 4px 10px rgba(0, 0, 0, 0.45);
+  filter: brightness(0.94);
+}
+
+.metal-hole {
+  background: radial-gradient(circle at 50% 35%, #5c4632 0%, #3d2c1e 65%, #231911 100%);
+  box-shadow:
+    inset 0 3px 4px rgba(0, 0, 0, 0.72),
+    0 1.5px 0 rgba(255, 255, 255, 0.65);
+  border: 1.5px solid #2b2d30;
+}
+
+.metal-stem {
+  background: linear-gradient(90deg, #4b5056 0%, #a5adb5 35%, #dde1e5 55%, #7c828a 80%, #3a3e44 100%);
+  border-left: 2px solid #222529;
+  border-right: 2px solid #222529;
+}
+
+.metal-icon-btn {
+  background: linear-gradient(180deg, #f8fafc 0%, #dce1e6 45%, #aeb6bf 100%);
+  border: 2.5px solid #25282c;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.9),
+    0 3px 0 #25282c,
+    0 6px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+}
+
+.metal-icon-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.25),
+    0 1px 0 #25282c,
+    0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes fuelPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.06);
+  }
+}
+
+.animate-fuel-low {
+  animation: fuelPulse 0.65s ease-in-out infinite;
+}
+
+@keyframes nitroReady {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65), 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 18px 4px rgba(56, 189, 248, 0.75), 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.animate-nitro-ready {
+  animation: nitroReady 1.4s ease-in-out infinite;
+}
